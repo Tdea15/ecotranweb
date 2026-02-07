@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECOTRAN S.A. | Infraestructura y Construcción</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ecotran-dark': '#0f172a',
+                        'ecotran-gray': '#334155',
+                        'ecotran-orange': '#f97316',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans" x-data="{ mobileMenu: false, modalOpen: false, filter: 'todos' }">
+
+    <nav class="bg-ecotran-dark text-white fixed w-full z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <i class="fa-solid fa-building text-ecotran-orange text-2xl"></i>
+                    <span class="font-extrabold text-2xl tracking-tighter">ECOTRAN <span class="text-ecotran-orange">S.A.</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#" class="hover:text-ecotran-orange transition">Inicio</a>
+                    <a href="#proyectos" class="hover:text-ecotran-orange transition">Proyectos</a>
+                    <a href="#maquinaria" class="hover:text-ecotran-orange transition">Maquinaria</a>
+                    <a href="#contacto" class="hover:text-ecotran-orange transition">Contacto</a>
+                    <button @click="modalOpen = true" class="bg-ecotran-orange hover:bg-orange-600 text-white px-5 py-2 rounded font-bold transition">
+                        Portal Talento
+                    </button>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button @click="mobileMenu = !mobileMenu" class="text-white hover:text-gray-300">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div x-show="mobileMenu" class="md:hidden bg-gray-900 pb-4 px-4">
+            <a href="#" class="block py-2 text-white border-b border-gray-700">Inicio</a>
+            <a href="#proyectos" class="block py-2 text-white border-b border-gray-700">Proyectos</a>
+            <a href="#maquinaria" class="block py-2 text-white border-b border-gray-700">Maquinaria</a>
+            <button @click="modalOpen = true" class="mt-4 w-full bg-ecotran-orange text-white py-2 rounded font-bold">Trabaja con Nosotros</button>
+        </div>
+    </nav>
+
+    <div class="relative h-screen flex items-center justify-center bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop');">
+        <div class="absolute inset-0 bg-black opacity-60"></div>
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <span class="text-ecotran-orange font-bold tracking-widest uppercase mb-2 block">Ingeniería & Construcción</span>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
+                Construyendo el futuro de <span class="text-ecotran-orange">Paraguay</span>
+            </h1>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Líderes en infraestructura vial, civil e industrial. Más de 15 años transformando proyectos complejos en realidades sólidas.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#proyectos" class="bg-ecotran-orange hover:bg-orange-600 text-white px-8 py-4 rounded font-bold text-lg transition">Ver Obras</a>
+                <a href="#contacto" class="border-2 border-white text-white hover:bg-white hover:text-black px-8 py-4 rounded font-bold text-lg transition">Contáctanos</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-ecotran-dark py-12 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-4xl font-bold text-white mb-1">+15</div>
+                <div class="text-gray-400 text-sm uppercase">Años de Trayectoria</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-white mb-1">+200</div>
+                <div class="text-gray-400 text-sm uppercase">Obras Ejecutadas</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-white mb-1">+500</div>
+                <div class="text-gray-400 text-sm uppercase">Colaboradores</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-white mb-1">ISO</div>
+                <div class="text-gray-400 text-sm uppercase">9001 Certificada</div>
+            </div>
+        </div>
+    </div>
+
+    <section id="proyectos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-ecotran-dark mb-4">Nuestros Proyectos</h2>
+                <div class="w-24 h-1 bg-ecotran-orange mx-auto"></div>
+                
+                <div class="mt-8 flex flex-wrap justify-center gap-4">
+                    <button @click="filter = 'todos'" :class="filter === 'todos' ? 'bg-ecotran-dark text-white' : 'bg-gray-200 text-gray-700'" class="px-6 py-2 rounded-full font-semibold transition">Todos</button>
+                    <button @click="filter = 'vial'" :class="filter === 'vial' ? 'bg-ecotran-dark text-white' : 'bg-gray-200 text-gray-700'" class="px-6 py-2 rounded-full font-semibold transition">Vialidad</button>
+                    <button @click="filter = 'civil'" :class="filter === 'civil' ? 'bg-ecotran-dark text-white' : 'bg-gray-200 text-gray-700'" class="px-6 py-2 rounded-full font-semibold transition">Obra Civil</button>
+                    <button @click="filter = 'industrial'" :class="filter === 'industrial' ? 'bg-ecotran-dark text-white' : 'bg-gray-200 text-gray-700'" class="px-6 py-2 rounded-full font-semibold transition">Industrial</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div x-show="filter === 'todos' || filter === 'vial'" class="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1590486803833-1c5dc8ce2ac3?q=80&w=800&auto=format&fit=crop" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 p-6 text-white">
+                        <span class="text-ecotran-orange text-xs font-bold uppercase tracking-wider">Vialidad</span>
+                        <h3 class="text-xl font-bold mt-1">Ruta PY-02 Ampliación</h3>
+                        <p class="text-sm text-gray-300 mt-2"><i class="fa-solid fa-location-dot mr-1"></i> Caaguazú, Paraguay</p>
+                    </div>
+                </div>
+
+                <div x-show="filter === 'todos' || filter === 'civil'" class="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 p-6 text-white">
+                        <span class="text-ecotran-orange text-xs font-bold uppercase tracking-wider">Obra Civil</span>
+                        <h3 class="text-xl font-bold mt-1">Edificio Corporativo Atlas</h3>
+                        <p class="text-sm text-gray-300 mt-2"><i class="fa-solid fa-location-dot mr-1"></i> Asunción, Paraguay</p>
+                    </div>
+                </div>
+
+                <div x-show="filter === 'todos' || filter === 'industrial'" class="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=800&auto=format&fit=crop" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 p-6 text-white">
+                        <span class="text-ecotran-orange text-xs font-bold uppercase tracking-wider">Industrial</span>
+                        <h3 class="text-xl font-bold mt-1">Planta de Tratamiento Norte</h3>
+                        <p class="text-sm text-gray-300 mt-2"><i class="fa-solid fa-location-dot mr-1"></i> Mariano Roque Alonso</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="maquinaria" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-ecotran-dark mb-4">Capacidad Operativa</h2>
+                    <p class="text-gray-600 mb-6 text-lg">
+                        Contamos con una flota propia de última generación para garantizar el cumplimiento de plazos en cualquier terreno. Mantenimiento preventivo certificado.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><i class="fa-solid fa-check text-ecotran-orange mr-3"></i> Excavadoras Caterpillar 320D</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-ecotran-orange mr-3"></i> Motoniveladoras Komatsu</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-ecotran-orange mr-3"></i> Planta Asfáltica Móvil</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-ecotran-orange mr-3"></i> Flota de Camiones Volquete Scania</li>
+                    </ul>
+                </div>
+                <div class="md:w-1/2 grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=500&auto=format&fit=crop" class="rounded shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?q=80&w=500&auto=format&fit=crop" class="rounded shadow-lg mt-8">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-500 mb-6 font-semibold">ESTÁNDARES INTERNACIONALES</p>
+            <div class="flex justify-center gap-12 opacity-60 grayscale hover:grayscale-0 transition duration-500">
+                <div class="text-4xl text-ecotran-dark"><i class="fa-solid fa-certificate"></i> <span class="text-lg block font-bold">ISO 9001</span></div>
+                <div class="text-4xl text-ecotran-dark"><i class="fa-solid fa-helmet-safety"></i> <span class="text-lg block font-bold">SST 45001</span></div>
+                <div class="text-4xl text-ecotran-dark"><i class="fa-solid fa-leaf"></i> <span class="text-lg block font-bold">ISO 14001</span></div>
+            </div>
+        </div>
+    </div>
+
+    <section class="py-16 bg-ecotran-dark text-white text-center">
+        <h2 class="text-3xl font-bold mb-4">¿Querés formar parte de nuestro equipo?</h2>
+        <p class="text-gray-400 mb-8">Buscamos ingenieros, arquitectos y operarios comprometidos con la excelencia.</p>
+        <button @click="modalOpen = true" class="bg-ecotran-orange hover:bg-orange-600 text-white px-8 py-3 rounded font-bold transition shadow-lg transform hover:scale-105">
+            Cargar tu CV aquí
+        </button>
+    </section>
+
+    <footer id="contacto" class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <span class="font-extrabold text-2xl text-white tracking-tighter">ECOTRAN <span class="text-ecotran-orange">S.A.</span></span>
+                <p class="mt-4 text-sm">Empresa líder en construcción y desarrollo de infraestructura en Paraguay.</p>
+            </div>
+            <div>
+                <h3 class="text-white font-bold mb-4">Contacto</h3>
+                <p class="mb-2"><i class="fa-solid fa-location-dot mr-2"></i> Av. Aviadores del Chaco 2050, Asunción</p>
+                <p class="mb-2"><i class="fa-solid fa-phone mr-2"></i> +595 21 600 000</p>
+                <p><i class="fa-solid fa-envelope mr-2"></i> info@ecotran.com.py</p>
+            </div>
+            <div>
+                <h3 class="text-white font-bold mb-4">Enlaces</h3>
+                <a href="#" class="block hover:text-white mb-2">Licitaciones</a>
+                <a href="#" class="block hover:text-white mb-2">Proveedores</a>
+                <a href="#" class="block hover:text-white">Políticas de Calidad</a>
+            </div>
+        </div>
+        <div class="text-center mt-12 text-xs border-t border-gray-800 pt-8">
+            &copy; 2024 Ecotran S.A. - Desarrollado por NovaTec Engineering.
+        </div>
+    </footer>
+
+    <div x-show="modalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 backdrop-blur-sm" x-transition style="display: none;">
+        <div class="bg-white rounded-lg w-full max-w-md p-8 relative shadow-2xl">
+            <button @click="modalOpen = false" class="absolute top-4 right-4 text-gray-500 hover:text-black">
+                <i class="fa-solid fa-xmark text-2xl"></i>
+            </button>
+            
+            <h3 class="text-2xl font-bold text-ecotran-dark mb-2">Portal de Talento</h3>
+            <p class="text-gray-500 text-sm mb-6">Completá tus datos y te contactaremos para futuras vacantes.</p>
+            
+            <form>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Nombre Completo</label>
+                    <input type="text" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-ecotran-orange" placeholder="Juan Pérez">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Teléfono</label>
+                    <input type="tel" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-ecotran-orange" placeholder="0981...">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Puesto de Interés</label>
+                    <select class="w-full border border-gray-300 rounded px-3 py-2">
+                        <option>Ingeniero Civil</option>
+                        <option>Arquitecto</option>
+                        <option>Operario de Maquinaria</option>
+                        <option>Administrativo</option>
+                    </select>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Adjuntar CV (PDF)</label>
+                    <input type="file" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-orange-50 file:text-ecotran-orange hover:file:bg-orange-100">
+                </div>
+                <button type="button" @click="modalOpen = false; alert('Demo: Datos recibidos. En la versión final esto se conecta a la base de datos.')" class="w-full bg-ecotran-dark text-white font-bold py-3 rounded hover:bg-gray-800 transition">
+                    Enviar Postulación
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
